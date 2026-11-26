@@ -1630,24 +1630,22 @@ test('a GET that started during a force cannot roll back the applied force resul
 
 
 
-// --- Task 11: card rows wrap on narrow screens --------------------------------
+// --- Task 11: card rows stay on one line at every width ------------------------
 
-test('reset rows wrap on narrow widths and keep the spend button focusable', async () => {
+test('reset rows keep one line at every width and the spend button focusable', async () => {
   const window = dom({ locale: 'zh-CN' })
   const wallet = { status: 'ready', cards: { fiveHour: [{ recordId: 7, expireTime: '2026-11-01 09:00:00' }], week: [] } }
   const { dispose } = await mounted(window, resetSnapshot(wallet))
   await openPanelGlm(window)
 
   const styleText = window.document.querySelector('[data-dsh-quota-watch-float]').shadowRoot.querySelector('style').textContent
-  // The wide five-column alignment grid stays for floating panels...
+  // The five-column alignment grid serves every width — the ≤480px phone sheet
+  // included. There is no narrow-width rewrite: kind · expiry · count · button
+  // share one line, and only the expiry (minmax(0,1fr)) may ellipsize
+  // (2026-11-26 ruling; the sheet itself is JS-engaged, not CSS-media-driven).
   assert.match(styleText, /\.dqw-reset-lines \{ display: grid;/)
-  // ...and a narrow-width block lets rows wrap instead of truncating.
-  const mediaIndex = styleText.indexOf('@media (max-width: 480px)')
-  assert.ok(mediaIndex >= 0, 'a narrow-width media block exists')
-  const rowWrapIndex = styleText.indexOf('.dqw-reset-row { display: flex; flex-wrap: wrap;', mediaIndex)
-  assert.ok(rowWrapIndex > mediaIndex, 'card rows wrap inside the narrow-width block')
-  const expiryIndex = styleText.indexOf('white-space: normal', rowWrapIndex)
-  assert.ok(expiryIndex > rowWrapIndex, 'expiry text grows to a second line instead of truncating')
+  assert.equal(styleText.indexOf('@media (max-width: 480px)'), -1, 'no narrow-width rewrite: reset rows never wrap')
+  assert.match(styleText, /\.dqw-reset-expiry \{[^}]*text-overflow: ellipsis/, 'a too-narrow row degrades by ellipsizing only the expiry')
 
   // Structure: the spend control is a real, enabled <button> — focusable by
   // construction; jsdom pixel geometry is not trusted here.

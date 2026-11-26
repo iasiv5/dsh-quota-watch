@@ -329,16 +329,12 @@ const FLOAT_STYLE_TEXT = `
 .dqw-error { margin: 0; font-size: 10px; line-height: 14px; color: var(--dsw-alias-label-warning, #b46900); }
 /* A pending manual outcome turns the capsule into the always-visible warning entry. */
 .dqw-capsule[data-outcome='true'] { box-shadow: 0 0 0 2px var(--dsw-alias-label-warning, #d29922); }
-/* Narrow widths (~280px containers and the ≤480px bottom sheet): card rows
-   wrap so kind, expiry and button never truncate horizontally; the expiry may
-   grow onto its own line. The five-column alignment grid above stays for wide
-   floating panels. */
-@media (max-width: 480px) {
-  .dqw-reset-lines { display: flex; flex-direction: column; gap: 4px; }
-  .dqw-reset-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; row-gap: 2px; }
-  .dqw-reset-expiry { flex: 1 1 100%; white-space: normal; overflow: visible; text-overflow: clip; }
-  .dqw-reset-use { margin-left: auto; }
-}
+/* Every width shares the one five-column grid: on the ≤480px phone sheet and
+   ~280px floating panels alike, a card row stays a single line — kind, expiry,
+   count and button never split across lines (2026-11-26 ruling; replaces the
+   old narrow-width wrap block). Degradation stays graceful: only the expiry
+   (the sole minmax(0,1fr) column) ellipsizes, and the fixed columns total
+   ~150px — well under the narrowest sheet's ~280px of content width. */
 `
 
 /** Locale resolution follows the host, not just the browser: the DSH locale
