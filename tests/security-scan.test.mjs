@@ -70,13 +70,19 @@ test('file pattern matcher treats directory entries as prefixes and globs as min
 
 test('commit privacy matcher accepts GitHub noreply addresses only', () => {
   assert.equal(isGitHubNoreplyEmail('26645513+iasiv5@users.noreply.github.com'), true)
+  // GitHub web-flow 在 pull_request merge ref（refs/pull/N/merge）上的固定
+  // committer 身份——裸域名，非人类提交者（PR #3 实录：分支历史全过审，仅此
+  // 邮箱令 pull_request CI 的 security:check 全红）。
+  assert.equal(isGitHubNoreplyEmail('noreply@github.com'), true)
   assert.equal(isGitHubNoreplyEmail('developer@example.invalid'), false)
+  assert.equal(isGitHubNoreplyEmail('noreply@example.invalid'), false, '裸域名仅限 github.com')
 })
 
 test('commit metadata gate approves noreply and the owner-declared public identity', () => {
   // 2026-10-24 主人裁决：iasi@163.com 是有意的公开邮箱——web 机（noreply）与
   // Windows 机（163）两台发版机同一口径，发布不再需要改写身份。
   assert.equal(isApprovedCommitEmail('26645513+iasiv5@users.noreply.github.com'), true)
+  assert.equal(isApprovedCommitEmail('noreply@github.com'), true, 'PR merge commit 的 GitHub web-flow committer')
   assert.equal(isApprovedCommitEmail('iasi@163.com'), true)
   assert.equal(isApprovedCommitEmail('IASI@163.com'), true, '大小写不敏感（git 邮箱语义）')
   assert.equal(isApprovedCommitEmail('developer@example.invalid'), false)
