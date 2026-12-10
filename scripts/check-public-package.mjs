@@ -37,7 +37,11 @@ export function isSensitivePath(path) {
 }
 
 export function isGitHubNoreplyEmail(value) {
-  return typeof value === 'string' && /^[^@\s]+@users\.noreply\.github\.com$/i.test(value)
+  if (typeof value !== 'string') return false
+  // 裸 noreply@github.com：GitHub web-flow 在 pull_request merge ref
+  // （refs/pull/N/merge）merge commit 上的固定 committer，非人类提交者。
+  if (value.trim().toLowerCase() === 'noreply@github.com') return true
+  return /^[^@\s]+@users\.noreply\.github\.com$/i.test(value)
 }
 
 /** 提交元数据门禁的核准身份：GitHub noreply，或主人核准的公开邮箱（APPROVED_PUBLIC_EMAILS）。 */
