@@ -3,7 +3,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/iasiv5/dsh-quota-watch/ci.yml?branch=main&label=CI)](https://github.com/iasiv5/dsh-quota-watch/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/@iasiv5/dsh-quota-watch?label=npm)](https://www.npmjs.com/package/@iasiv5/dsh-quota-watch)
 [![License](https://img.shields.io/github/license/iasiv5/dsh-quota-watch?label=License)](./LICENSE)
-![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2_%7C_0.3.0--rc.3_verified-2563eb)
+![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.3_verified-2563eb)
 
 [English summary](#english-summary) · 中文
 
